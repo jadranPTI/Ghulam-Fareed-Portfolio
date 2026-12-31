@@ -1,10 +1,12 @@
 import aboutPhoto from "@/public/art/about-ai.webp";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import Banner from "@/components/Banner";
 import BookSession from "@/components/BookSession";
 import ContactForm from "@/components/ContactForm";
 import Icon from "@/components/Icon";
+import JsonLd from "@/components/JsonLd";
 import Journey from "@/components/Journey";
 import Mockup from "@/components/Mockup";
 import Socials from "@/components/Socials";
@@ -14,6 +16,10 @@ import { projects, type Project } from "@/data/projects";
 import { education, focus, skills, sampleTestimonials, services, site, stats, testimonials, titles } from "@/data/site";
 import portrait from "@/public/ghulam-fareed-hero.jpg";
 
+export const metadata: Metadata = {
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined },
+};
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -22,7 +28,7 @@ const jsonLd = {
       "@id": `${site.url}/#person`,
       name: site.name,
       url: site.url,
-      image: `${site.url}${portrait.src}`,
+      image: `${site.url}/ghulam-fareed-hero.jpg`,
       jobTitle: site.role,
       description: site.description,
       email: `mailto:${site.email}`,
@@ -30,9 +36,18 @@ const jsonLd = {
       alumniOf: { "@type": "CollegeOrUniversity", name: education.place },
       address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: "PK" },
       sameAs: [site.github, site.linkedin, site.facebook],
-      knowsAbout: [...new Set(skills.flatMap(([, list]) => list.map((s) => s.name)))],
+      knowsAbout: focus,
     },
-    { "@type": "WebSite", name: site.name, url: site.url, author: { "@id": `${site.url}/#person` } },
+    { "@type": "WebSite", "@id": `${site.url}/#website`, name: site.name, url: site.url, author: { "@id": `${site.url}/#person` } },
+    {
+      "@type": "ProfilePage",
+      "@id": `${site.url}/#profile`,
+      url: site.url,
+      name: `${site.name} | ${site.role} in ${site.city}`,
+      description: site.description,
+      isPartOf: { "@id": `${site.url}/#website` },
+      mainEntity: { "@id": `${site.url}/#person` },
+    },
   ],
 };
 
@@ -59,7 +74,7 @@ const quotes = testimonials.length || process.env.NODE_ENV === "production" ? te
 export default function Home() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <JsonLd data={jsonLd} />
 
       <section id="home" className="hero">
         <div className="lines lines-top" aria-hidden="true" />
@@ -72,7 +87,7 @@ export default function Home() {
                 {titles.map((t, i) => <span key={t} style={{ animationDelay: `${i * 3}s` }}>{t}</span>)}
               </span>
             </p>
-            <p className="lead">I build chatbots, AI agents and the backends behind them, then test them until they hold up.</p>
+            <p className="lead">I build RAG chatbots, AI agents, and Python backends in Lahore, Pakistan, and automate testing for the web apps and APIs they power.</p>
             <div className="actions">
               <Socials />
             </div>
@@ -129,8 +144,8 @@ export default function Home() {
           <h2>My Services</h2>
           <div className="services">
             {services.map((s) => (
-              <article className="card" key={s.title}>
-                <h3>{s.title}</h3>
+              <article className="card" key={s.slug}>
+                <h3><Link href={`/services/${s.slug}`}>{s.title}</Link></h3>
                 <p>{s.text}</p>
                 <ul>{s.items.map((i) => <li key={i}>{i}</li>)}</ul>
                 <p className="stack">{s.stack}</p>

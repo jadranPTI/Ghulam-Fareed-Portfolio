@@ -1,6 +1,7 @@
 export type Project = {
   slug: string;
   title: string;
+  searchTitle: string;
   kind: "AI app" | "Desktop app" | "Full-stack app" | "Backend";
   summary: string;
   description: string;
@@ -22,10 +23,11 @@ export const projects: Project[] = [
   {
     slug: "ai-mock-interviewer",
     title: "AI Mock Interviewer",
+    searchTitle: "AI Mock Interview App with Scored Feedback",
     kind: "AI app",
-    summary: "Paste a job description, sit a timed 15-question interview, and get a scored report at the end.",
+    summary: "An AI mock interview app that turns a job description into 15 timed questions and scores the answers with Gemini-generated feedback.",
     description:
-      "The app turns a job description into technical, behavioral and situational questions. Coding questions open in a real code editor, and Gemini scores every answer with written feedback.",
+      "This AI mock interview app uses LangChain and Gemini to turn a job description into technical, behavioral, and situational questions. It runs a timed interview in React, opens coding questions in an editor, and delivers scored feedback through a FastAPI backend.",
     points: [
       "Seven technical, four behavioral and four situational questions, five of them coding problems",
       "Two minutes per question, in fullscreen; switching tabs ends the interview",
@@ -43,10 +45,11 @@ export const projects: Project[] = [
   {
     slug: "ai-video-summarizer",
     title: "AI Video Summarizer",
+    searchTitle: "Multilingual YouTube Video Summarizer",
     kind: "AI app",
-    summary: "Paste a YouTube link, pick a language, and read the summary beside the video.",
+    summary: "A multilingual YouTube video summarizer that uses Gemini to summarize captions and Whisper to transcribe videos without captions.",
     description:
-      "The summarizer pulls a video's captions and streams a Gemini summary in the language you choose. If a video has no captions, it transcribes the audio with Whisper instead.",
+      "This multilingual YouTube summarizer pulls a video's captions and streams a Gemini summary in the selected language. The FastAPI backend uses Whisper to transcribe videos without captions, and the React interface shows the summary beside the video.",
     points: [
       "Falls back to Whisper speech-to-text when captions are missing",
       "Offers languages including English, Urdu, Hindi, Arabic and Punjabi",
@@ -64,10 +67,11 @@ export const projects: Project[] = [
   {
     slug: "jarvis-rag-chatbot",
     title: "JARVIS, a RAG chatbot",
+    searchTitle: "JARVIS RAG Chatbot for PDFs & Documents",
     kind: "AI app",
-    summary: "Ask a question in chat and get an answer drawn from your own documents, not from the model's memory.",
+    summary: "A RAG chatbot for PDFs, Word files, and CSVs that uses LangChain, FAISS vector search, and Groq to answer questions from your documents.",
     description:
-      "JARVIS reads a folder of PDFs, text, CSV and Word files, indexes them, and answers questions in a mobile-style chat. When the documents don't cover something, it is instructed to say so instead of guessing.",
+      "JARVIS is a document Q&A chatbot that indexes PDFs, Word files, CSVs, and text files. LangChain and FAISS retrieve relevant passages before a Groq model answers, with instructions to flag questions the source documents cannot answer.",
     points: [
       "Rewrites follow-up questions into standalone searches, so “and why?” still finds the right passage",
       "Rebuilds its index only when the source files change",
@@ -85,8 +89,9 @@ export const projects: Project[] = [
   {
     slug: "chicken-management-system",
     title: "Chicken Management System",
+    searchTitle: "Chicken Management System for Poultry Supply",
     kind: "Desktop app",
-    summary: "An offline Windows app that tracks chicken bought from farms, supplied to customers, and money still owed.",
+    summary: "Offline poultry management software for Windows that tracks farm purchases, customer supplies, and pending payments, with PDF and Excel reports.",
     description:
       "A desktop app for a chicken supply business. It records every purchase from a farm and every supply to a customer, works out the totals, and keeps the pending balances in view. All data stays on the computer, so it needs no internet.",
     points: [
@@ -104,10 +109,11 @@ export const projects: Project[] = [
   {
     slug: "jadran-meatx",
     title: "Jadran MeatX",
+    searchTitle: "Jadran MeatX | React & Django E-commerce",
     kind: "Full-stack app",
-    summary: "A complete halal meat store: a website for customers and an admin dashboard to run the business.",
+    summary: "A React and Django e-commerce project for a halal meat store, with customer checkout, delivery scheduling, and an order management dashboard.",
     description:
-      "Jadran MeatX is an online meat shop for Lahore. Customers browse, order and choose a delivery slot on the website. Staff manage the products, orders, users and customer messages from a separate admin dashboard. Both run on one Django REST API, which also serves the mobile app.",
+      "Jadran MeatX is a React and Django e-commerce project for a halal meat shop in Lahore. Customers browse, order, and choose a delivery slot. Staff manage products, orders, users, and messages through a separate dashboard. A shared Django REST API also serves the mobile app.",
     points: [
       "Store with search, categories, favorites and a cart that adjusts by weight or piece",
       "Checkout for guests or members, with a delivery fee, delivery slots and a choice of payment method",
@@ -124,8 +130,9 @@ export const projects: Project[] = [
   {
     slug: "blog-rest-api",
     title: "Blog API",
+    searchTitle: "Django REST Blog API with JWT Authentication",
     kind: "Backend",
-    summary: "Posts, comments and likes for a blogging platform, with search and token login.",
+    summary: "A Django REST Framework blog API with JWT authentication, post search, pagination, image uploads, comments, and likes.",
     description:
       "A Django REST backend for a blog. Anyone can read and search posts; signing in unlocks writing, commenting and liking.",
     points: ["Search across title, description and slug", "One like per person per post, enforced in the database", "Paginated post lists and image uploads"],
@@ -140,8 +147,9 @@ export const projects: Project[] = [
   {
     slug: "job-portal-api",
     title: "Job Portal API",
+    searchTitle: "Django Job Portal API with Role-Based Access",
     kind: "Backend",
-    summary: "One hiring backend for four kinds of user, each limited to what their role allows.",
+    summary: "A Django REST API for a job portal with JWT login and role-based permissions for recruiters, candidates, trainers, and admins.",
     description:
       "A Django REST backend where recruiters post jobs, candidates apply, and trainers list their services, with an admin over all of it.",
     points: ["Separate roles for admin, recruiter, candidate and trainer", "Only the person who posted a job, or an admin, can edit it", "Email login with JWT access and refresh tokens"],
@@ -156,8 +164,9 @@ export const projects: Project[] = [
   {
     slug: "learning-management-api",
     title: "Learning Management API",
+    searchTitle: "Django Learning Management System API",
     kind: "Backend",
-    summary: "Instructors publish courses, students enroll, and admins see the numbers.",
+    summary: "A Django REST API for a learning management system, with course publishing, student enrollment, JWT authentication, and admin reporting.",
     description:
       "A Django REST backend for online courses, built around three roles: instructor, student and admin.",
     points: ["Only instructors can create courses and only students can enroll", "Blocks a second enrollment in the same course", "Admin endpoint with user totals by role"],
@@ -172,8 +181,9 @@ export const projects: Project[] = [
   {
     slug: "task-manager-api",
     title: "Task Manager API",
+    searchTitle: "Django Task Manager API with Search & Filters",
     kind: "Backend",
-    summary: "Tasks with categories, keyword search and a filter for what is still open.",
+    summary: "A Django REST task manager API with user accounts, task categories, multi-keyword search, completion filters, and paginated results.",
     description: "A Django REST backend for a to-do app, with accounts and a separate view for admins.",
     points: ["Searches several keywords at once across title, category and description", "Filters by completed or open", "Returns paginated results with page totals"],
     flow: ["Request", "Login check", "Search and filter", "Paginated JSON"],
@@ -187,8 +197,9 @@ export const projects: Project[] = [
   {
     slug: "notes-api",
     title: "Notes API",
+    searchTitle: "Django Notes API with CRUD & Due Dates",
     kind: "Backend",
-    summary: "A small REST API for notes with due dates.",
+    summary: "A Django REST notes API with CRUD endpoints, due dates, PATCH updates, and timestamps for each note.",
     description: "A Django REST backend that creates, reads, updates and deletes notes, each with a title, description and due date.",
     points: ["Create, read, update and delete", "Partial updates with PATCH", "Creation and update times recorded for every note"],
     flow: ["Request", "Validate", "Save", "JSON response"],

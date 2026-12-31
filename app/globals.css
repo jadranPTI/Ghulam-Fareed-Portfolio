@@ -228,6 +228,9 @@ a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1p
 
 /* project page */
 .detail { padding-block: 2.2rem clamp(4rem, 8vw, 6rem); }
+.detail-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 0.3rem 0.65rem; list-style: none; padding: 0; color: var(--soft); }
+.detail-breadcrumbs li + li::before { content: "/"; margin-inline-end: 0.65rem; }
+.detail-links a { color: #e9a4d8; }
 .detail h1 { margin: 1rem 0; width: fit-content; }
 .detail > .lead { max-width: 40em; margin-bottom: 2.2rem; }
 .source { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: -0.8rem 0 2.2rem; }

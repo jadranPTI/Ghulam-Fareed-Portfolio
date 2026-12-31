@@ -1,10 +1,11 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
-import { site } from "@/data/site";
+import { services, site } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: site.url, priority: 1 },
-    ...projects.map((p) => ({ url: `${site.url}/projects/${p.slug}`, priority: 0.7 })),
+    { url: site.url },
+    ...services.map(({ slug }) => ({ url: `${site.url}/services/${slug}` })),
+    ...projects.map(({ slug }) => ({ url: `${site.url}/projects/${slug}` })),
   ];
 }

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import DetailBreadcrumbs from "@/components/DetailBreadcrumbs";
 import Icon from "@/components/Icon";
+import JsonLd from "@/components/JsonLd";
 import Mockup from "@/components/Mockup";
 import { projects } from "@/data/projects";
-import { site } from "@/data/site";
+import { services, site } from "@/data/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -17,11 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!p) return {};
   const url = `/projects/${slug}`;
   return {
-    title: p.title,
+    title: p.searchTitle,
     description: p.summary,
     alternates: { canonical: url },
-    openGraph: { type: "article", siteName: site.name, title: p.title, description: p.summary, url, images: ["/opengraph-image"] },
-    twitter: { card: "summary_large_image", title: p.title, description: p.summary, images: ["/opengraph-image"] },
+    openGraph: { type: "website", siteName: site.name, title: p.searchTitle, description: p.summary, url, locale: "en_US" },
+    twitter: { card: "summary_large_image", title: p.searchTitle, description: p.summary },
   };
 }
 
@@ -31,21 +33,29 @@ export default async function ProjectPage({ params }: Props) {
   if (i < 0) notFound();
   const p = projects[i];
   const next = projects[(i + 1) % projects.length];
+  const path = `/projects/${slug}`;
+  const relatedServices = services.filter((service) => service.projects.includes(slug));
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    name: p.title,
-    description: p.description,
-    codeRepository: p.links[0]?.href,
-    url: `${site.url}/projects/${slug}`,
-    keywords: p.stack.join(", "),
-    author: { "@type": "Person", name: site.name, url: site.url },
+    "@type": "WebPage",
+    name: p.searchTitle,
+    description: p.summary,
+    url: `${site.url}${path}`,
+    isPartOf: { "@id": `${site.url}/#website` },
+    mainEntity: {
+      "@type": p.kind === "Backend" ? "SoftwareSourceCode" : "SoftwareApplication",
+      name: p.title,
+      description: p.description,
+      codeRepository: p.kind === "Backend" ? p.links.map(({ href }) => href) : undefined,
+      operatingSystem: p.kind === "Desktop app" ? "Windows" : undefined,
+      author: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name, url: site.url },
+    },
   };
 
   return (
     <article className="wrap detail">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <Link className="back" href="/#projects">All projects</Link>
+      <JsonLd data={jsonLd} />
+      <DetailBreadcrumbs section="projects" title={p.title} path={path} />
       <h1 className="grad">{p.title}</h1>
       <p className="lead">{p.description}</p>
       {p.links.length > 0 && (
@@ -69,6 +79,16 @@ export default async function ProjectPage({ params }: Props) {
           <div><dt>Built with</dt><dd>{p.stack.join(", ")}</dd></div>
         </dl>
       </div>
+      {relatedServices.length > 0 && (
+        <section>
+          <h2>Related services</h2>
+          <ul className="points detail-links">
+            {relatedServices.map((service) => (
+              <li key={service.slug}><Link href={`/services/${service.slug}`}>{service.title}</Link></li>
+            ))}
+          </ul>
+        </section>
+      )}
       <p className="next">Next project: <Link href={`/projects/${next.slug}`}>{next.title}</Link></p>
     </article>
   );
