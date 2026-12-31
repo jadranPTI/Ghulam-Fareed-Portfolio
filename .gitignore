@@ -1,0 +1,34 @@
+# Packages (npm install brings them back)
+node_modules/
+
+# Build output
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# Secrets and local settings
+.env*
+!.env.example
+*.pem
+*.key
+
+# Hosting
+.vercel/
+
+# Logs and test reports
+*.log
+coverage/
+
+# Personal files the website does not use
+/cv/
+/public/ghulam-fareed-sqa-engineer-cv.pdf
+
+# Editor, AI tools and system files
+.claude/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
