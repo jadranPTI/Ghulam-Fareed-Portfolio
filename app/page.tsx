@@ -16,7 +16,7 @@ import { projects, type Project } from "@/data/projects";
 import { education, focus, skills, sampleTestimonials, services, site, stats, testimonials, titles } from "@/data/site";
 import portrait from "@/public/ghulam-fareed-hero.jpg";
 
-const productionSiteVerification = site.url === "https://ghulam-fareed-portfolio-theta.vercel.app"
+const productionSiteVerification = site.url === "https://fareed-ai.vercel.app"
   ? "PyM34xz_wEG_JSlcf9k7RfeAKKjCWJDEAxKIwVKW5fI"
   : undefined;
 
