@@ -91,7 +91,7 @@ export default function Home() {
                 {titles.map((t, i) => <span key={t} style={{ animationDelay: `${i * 3}s` }}>{t}</span>)}
               </span>
             </p>
-            <p className="lead">I build RAG chatbots, AI agents, and Python backends in Lahore, Pakistan, and automate testing for the web apps and APIs they power.</p>
+            <p className="lead">Based in Lahore, Pakistan, I build RAG chatbots, AI agents, and Python REST APIs. I also automate browser and API testing for the products they power.</p>
             <div className="actions">
               <Socials />
             </div>
@@ -101,7 +101,7 @@ export default function Home() {
           </div>
           <div className="orb hero-orb">
             <div className="orb-photo">
-              <Image src={portrait} alt="Ghulam Fareed smiling, in a navy suit jacket and white shirt in a bright office" priority sizes="(max-width: 860px) 80vw, 440px" />
+              <Image src={portrait} alt="Portrait of Ghulam Fareed" preload sizes="(max-width: 860px) 80vw, 440px" />
             </div>
             <span className="badge b1"><Icon name="python" size={26} /></span>
             <span className="badge b2"><Icon name="langchain" size={24} /></span>
@@ -125,13 +125,13 @@ export default function Home() {
             <div>
               <h3 className="grad about-name">I&rsquo;m {site.name}</h3>
               <p>
-                I&rsquo;m an AI and automation engineer who builds chatbots, AI agents and RAG applications with Python,
-                LangChain and Gemini. I develop backend services and REST APIs with FastAPI and Django REST Framework, and
-                build responsive web interfaces with React.
+                I develop document Q&amp;A chatbots and large language model (LLM) applications with Python, LangChain,
+                Gemini, and FAISS. My portfolio includes an AI mock interviewer, a multilingual video summarizer,
+                and a React and Django e-commerce application.
               </p>
               <p>
-                I also test what I build, with automated browser tests in Playwright, Cypress and Selenium, so problems show
-                up before users find them.
+                I build REST APIs with FastAPI and Django REST Framework. I use Playwright, Cypress, and Selenium for
+                browser regression testing, and Postman to check API responses, authentication, and permissions.
               </p>
               <ul className="focus">
                 {focus.map((f) => <li key={f}><span className="grad">{f}</span></li>)}
@@ -145,7 +145,7 @@ export default function Home() {
       <section id="services" className="section">
         <div className="lines glow-left" aria-hidden="true" />
         <div className="wrap">
-          <h2>My Services</h2>
+          <h2>AI, Backend &amp; QA Services</h2>
           <div className="services">
             {services.map((s) => (
               <article className="card" key={s.slug}>
@@ -176,7 +176,7 @@ export default function Home() {
       <section id="projects" className="section">
         <div className="lines glow-right" aria-hidden="true" />
         <div className="wrap">
-          <h2>My Projects</h2>
+          <h2>AI &amp; Python Projects</h2>
           <Cards list={projects} />
           <p className="also">
             <a className="btn btn-edge btn-big" href={`${site.github}?tab=repositories`}>

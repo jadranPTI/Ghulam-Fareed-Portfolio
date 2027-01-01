@@ -43,12 +43,17 @@ export default async function ProjectPage({ params }: Props) {
     url: `${site.url}${path}`,
     isPartOf: { "@id": `${site.url}/#website` },
     mainEntity: {
-      "@type": p.kind === "Backend" ? "SoftwareSourceCode" : "SoftwareApplication",
+      "@type": "CreativeWork",
       name: p.title,
       description: p.description,
-      codeRepository: p.kind === "Backend" ? p.links.map(({ href }) => href) : undefined,
-      operatingSystem: p.kind === "Desktop app" ? "Windows" : undefined,
+      genre: "Software portfolio project",
       author: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name, url: site.url },
+      about: p.stack.map((name) => ({ "@type": "Thing", name })),
+      hasPart: p.links.length > 0 ? p.links.map(({ label, href }) => ({
+        "@type": "SoftwareSourceCode",
+        name: `${p.title} (${label.toLowerCase()})`,
+        codeRepository: href,
+      })) : undefined,
     },
   };
 
@@ -79,6 +84,10 @@ export default async function ProjectPage({ params }: Props) {
           <div><dt>Built with</dt><dd>{p.stack.join(", ")}</dd></div>
         </dl>
       </div>
+      <section>
+        <h2>How I built it</h2>
+        <p className="detail-copy">{p.implementation}</p>
+      </section>
       {relatedServices.length > 0 && (
         <section>
           <h2>Related services</h2>

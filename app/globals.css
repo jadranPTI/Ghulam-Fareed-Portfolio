@@ -233,6 +233,7 @@ a { color: inherit; text-underline-offset: 0.25em; text-decoration-thickness: 1p
 .detail-links a { color: #e9a4d8; }
 .detail h1 { margin: 1rem 0; width: fit-content; }
 .detail > .lead { max-width: 40em; margin-bottom: 2.2rem; }
+.detail-copy { max-width: 70ch; }
 .source { display: flex; flex-wrap: wrap; gap: 0.8rem; margin: -0.8rem 0 2.2rem; }
 .detail .stage { max-width: 940px; }
 .detail h2 { font-size: clamp(1.4rem, 2.3vw, 1.8rem); text-align: left; margin: 2.8rem 0 1.2rem; }

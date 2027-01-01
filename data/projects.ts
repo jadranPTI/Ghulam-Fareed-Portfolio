@@ -5,6 +5,7 @@ export type Project = {
   kind: "AI app" | "Desktop app" | "Full-stack app" | "Backend";
   summary: string;
   description: string;
+  implementation: string;
   points: string[];
   flow: string[];
   stack: string[];
@@ -28,6 +29,7 @@ export const projects: Project[] = [
     summary: "An AI mock interview app that turns a job description into 15 timed questions and scores the answers with Gemini-generated feedback.",
     description:
       "This AI mock interview app uses LangChain and Gemini to turn a job description into technical, behavioral, and situational questions. It runs a timed interview in React, opens coding questions in an editor, and delivers scored feedback through a FastAPI backend.",
+    implementation: "The React frontend manages the timed interview and gives candidates a Monaco editor for coding questions. The FastAPI backend uses Gemini for question generation and answer evaluation. The final report groups scores and written feedback so candidates can see which topics to practise next.",
     points: [
       "Seven technical, four behavioral and four situational questions, five of them coding problems",
       "Two minutes per question, in fullscreen; switching tabs ends the interview",
@@ -50,6 +52,7 @@ export const projects: Project[] = [
     summary: "A multilingual YouTube video summarizer that uses Gemini to summarize captions and Whisper to transcribe videos without captions.",
     description:
       "This multilingual YouTube summarizer pulls a video's captions and streams a Gemini summary in the selected language. The FastAPI backend uses Whisper to transcribe videos without captions, and the React interface shows the summary beside the video.",
+    implementation: "The processing flow starts with the YouTube caption track when one is available. Otherwise, Whisper supplies a transcript from the audio. Both paths pass text to the same Gemini summarization step, so the language selector and PDF export work with either input.",
     points: [
       "Falls back to Whisper speech-to-text when captions are missing",
       "Offers languages including English, Urdu, Hindi, Arabic and Punjabi",
@@ -72,6 +75,7 @@ export const projects: Project[] = [
     summary: "A RAG chatbot for PDFs, Word files, and CSVs that uses LangChain, FAISS vector search, and Groq to answer questions from your documents.",
     description:
       "JARVIS is a document Q&A chatbot that indexes PDFs, Word files, CSVs, and text files. LangChain and FAISS retrieve relevant passages before a Groq model answers, with instructions to flag questions the source documents cannot answer.",
+    implementation: "The retrieval-augmented generation pipeline separates document indexing from chat. It updates the FAISS index when the source files change. During a conversation, LangChain uses the history to rewrite follow-up questions into standalone searches before FastAPI streams the generated answer back to React.",
     points: [
       "Rewrites follow-up questions into standalone searches, so “and why?” still finds the right passage",
       "Rebuilds its index only when the source files change",
@@ -94,6 +98,7 @@ export const projects: Project[] = [
     summary: "Offline poultry management software for Windows that tracks farm purchases, customer supplies, and pending payments, with PDF and Excel reports.",
     description:
       "A desktop app for a chicken supply business. It records every purchase from a farm and every supply to a customer, works out the totals, and keeps the pending balances in view. All data stays on the computer, so it needs no internet.",
+    implementation: "The Windows desktop app combines a PySide6 interface with a local SQLite database accessed through SQLAlchemy. Weight, rates, receipts, and outstanding payments stay tied to the underlying records. ReportLab and openpyxl export PDFs and Excel files even when the workstation is offline.",
     points: [
       "Dashboard with today's purchases and supplies, customer count and the total pending amount",
       "Add, edit and delete records, with the total worked out from weight and rate",
@@ -114,6 +119,7 @@ export const projects: Project[] = [
     summary: "A React and Django e-commerce project for a halal meat store, with customer checkout, delivery scheduling, and an order management dashboard.",
     description:
       "Jadran MeatX is a React and Django e-commerce project for a halal meat shop in Lahore. Customers browse, order, and choose a delivery slot. Staff manage products, orders, users, and messages through a separate dashboard. A shared Django REST API also serves the mobile app.",
+    implementation: "A Django REST Framework API and PostgreSQL database support the React storefront, staff dashboard, and mobile app. The customer flow handles products sold by weight or by piece, guest or member checkout, and delivery scheduling. Staff use the dashboard to manage the same orders through their delivery statuses.",
     points: [
       "Store with search, categories, favorites and a cart that adjusts by weight or piece",
       "Checkout for guests or members, with a delivery fee, delivery slots and a choice of payment method",
@@ -135,6 +141,7 @@ export const projects: Project[] = [
     summary: "A Django REST Framework blog API with JWT authentication, post search, pagination, image uploads, comments, and likes.",
     description:
       "A Django REST backend for a blog. Anyone can read and search posts; signing in unlocks writing, commenting and liking.",
+    implementation: "Public endpoints expose searchable, paginated posts. Simple JWT authenticates writing and engagement actions. A database constraint enforces one like per reader per post, so the limit also applies to requests sent outside the frontend.",
     points: ["Search across title, description and slug", "One like per person per post, enforced in the database", "Paginated post lists and image uploads"],
     flow: ["Request", "JWT check", "Search and paginate", "JSON response"],
     stack: ["Django", "Django REST Framework", "Simple JWT", "SQLite"],
@@ -152,6 +159,7 @@ export const projects: Project[] = [
     summary: "A Django REST API for a job portal with JWT login and role-based permissions for recruiters, candidates, trainers, and admins.",
     description:
       "A Django REST backend where recruiters post jobs, candidates apply, and trainers list their services, with an admin over all of it.",
+    implementation: "JWT access and refresh tokens authenticate users, while role-based permissions separate the four workflows. An ownership check on job edits restricts changes to the recruiter who posted the listing or an administrator.",
     points: ["Separate roles for admin, recruiter, candidate and trainer", "Only the person who posted a job, or an admin, can edit it", "Email login with JWT access and refresh tokens"],
     flow: ["Login", "Role check", "Jobs and applications", "JSON response"],
     stack: ["Django", "Django REST Framework", "Simple JWT", "SQLite"],
@@ -169,6 +177,7 @@ export const projects: Project[] = [
     summary: "A Django REST API for a learning management system, with course publishing, student enrollment, JWT authentication, and admin reporting.",
     description:
       "A Django REST backend for online courses, built around three roles: instructor, student and admin.",
+    implementation: "The API models publishing and enrollment as separate actions. Instructors can publish courses, students can enroll, and administrators can retrieve user totals by role. The enrollment check prevents a student from joining the same course twice.",
     points: ["Only instructors can create courses and only students can enroll", "Blocks a second enrollment in the same course", "Admin endpoint with user totals by role"],
     flow: ["Instructor", "Course", "Enrollment", "Student"],
     stack: ["Django", "Django REST Framework", "JWT", "SQLite"],
@@ -185,6 +194,7 @@ export const projects: Project[] = [
     kind: "Backend",
     summary: "A Django REST task manager API with user accounts, task categories, multi-keyword search, completion filters, and paginated results.",
     description: "A Django REST backend for a to-do app, with accounts and a separate view for admins.",
+    implementation: "Task list endpoints support searches across titles, descriptions, and categories. Completion filters let the frontend request open or completed tasks, and pagination exposes the totals needed to display results one page at a time.",
     points: ["Searches several keywords at once across title, category and description", "Filters by completed or open", "Returns paginated results with page totals"],
     flow: ["Request", "Login check", "Search and filter", "Paginated JSON"],
     stack: ["Django", "Django REST Framework", "SQLite"],
@@ -201,6 +211,7 @@ export const projects: Project[] = [
     kind: "Backend",
     summary: "A Django REST notes API with CRUD endpoints, due dates, PATCH updates, and timestamps for each note.",
     description: "A Django REST backend that creates, reads, updates and deletes notes, each with a title, description and due date.",
+    implementation: "Django REST Framework exposes create, read, update, and delete (CRUD) operations. Clients can use PATCH to change a single field, such as a due date. Timestamps show when a note was created and last edited.",
     points: ["Create, read, update and delete", "Partial updates with PATCH", "Creation and update times recorded for every note"],
     flow: ["Request", "Validate", "Save", "JSON response"],
     stack: ["Django", "Django REST Framework", "SQLite"],

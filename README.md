@@ -2,6 +2,8 @@
 
 A modern, fully responsive portfolio website that presents my skills, projects and experience as an **AI & Automation Engineer**. It is built with Next.js and works on mobile, tablet and desktop screens.
 
+[Visit the live portfolio](https://fareed-ai.vercel.app/)
+
 ## ✨ Features
 
 - 📱 **Responsive design** for mobile, tablet and desktop

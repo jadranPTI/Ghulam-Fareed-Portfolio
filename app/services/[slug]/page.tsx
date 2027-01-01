@@ -60,7 +60,7 @@ export default async function ServicePage({ params }: Props) {
       <p className="lead">{service.text}</p>
       <div className="detail-grid">
         <section>
-          <h2>What I can build</h2>
+          <h2>What the service covers</h2>
           <ul className="points">
             {service.items.map((item) => <li key={item}>{item}</li>)}
           </ul>
@@ -73,6 +73,17 @@ export default async function ServicePage({ params }: Props) {
           </dl>
         </section>
       </div>
+      <section>
+        <h2>Use cases</h2>
+        <ul className="points detail-copy">
+          {service.useCases.map(({ title, description }) => (
+            <li key={title}>
+              <strong>{title}</strong>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
       {relatedProjects.length > 0 && (
         <section>
           <h2>Related projects</h2>
